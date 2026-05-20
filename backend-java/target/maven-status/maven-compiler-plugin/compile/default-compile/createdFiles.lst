@@ -1,0 +1,4 @@
+com\healthcare\entity\Appointment.class
+com\healthcare\HealthcareApplication.class
+com\healthcare\repository\AppointmentRepository.class
+com\healthcare\controller\AppointmentController.class

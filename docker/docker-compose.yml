@@ -1,26 +1,32 @@
-version: '3'
-
 services:
-
-  frontend:
-    build: ../frontend-react
-    ports:
-      - "3000:3000"
-
-  backend:
-    build: ../backend-java
-    ports:
-      - "8080:8080"
-
-  node-service:
-    build: ../notification-node
-    ports:
-      - "5000:5000"
 
   mysql:
     image: mysql:8
+    container_name: mysql-healthcare
+
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: healthcare
+
     ports:
       - "3306:3306"
+
+  backend:
+    build: ../backend-java
+    container_name: healthcare-backend
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      - mysql
+
+  frontend:
+    build: ../frontend-react
+    container_name: healthcare-frontend
+
+    ports:
+      - "3001:3000"
+
+    depends_on:
+      - backend
